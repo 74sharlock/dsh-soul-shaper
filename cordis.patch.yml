@@ -1,4 +1,4 @@
 # 挂进当前 profile 的 loader 树。
 - insert:
-    - id: persona-cards
-      name: dsh-persona-cards
+    - id: soul-shaper
+      name: dsh-soul-shaper

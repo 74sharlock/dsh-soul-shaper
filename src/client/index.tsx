@@ -10,7 +10,7 @@ import * as React from 'react'
 import { PersonaPage } from './PersonaPage.tsx'
 import { PersonaButton } from './PersonaButton.tsx'
 
-const PANEL_ID = 'persona-cards'
+const PANEL_ID = 'soul-shaper'
 
 function PersonaIcon() {
   return (
@@ -34,7 +34,7 @@ export function apply(ctx: any): void {
   )
   ctx.slots.inject('conversation.session.header.actions', () =>
     ctx.slots.register(
-      { name: 'conversation.session.header.actions', id: 'persona-cards', order: 25 },
+      { name: 'conversation.session.header.actions', id: 'soul-shaper', order: 25 },
       (props: { sessionId: string }) => <PersonaButton sessionId={props.sessionId} />,
     ),
   )

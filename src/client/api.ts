@@ -29,7 +29,7 @@ export const EMPTY_CARD: Card = {
   postInstruction: '',
 }
 
-const BASE = '/persona-cards/api'
+const BASE = '/soul-shaper/api'
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {

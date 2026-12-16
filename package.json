@@ -1,0 +1,68 @@
+{
+  "name": "dsh-soul-shaper",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "给每个对话一个长期角色：DSH 角色卡插件。每个会话独立选角，聊多少轮都不漂移，改卡和切换下一轮即生效。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/74sharlock/dsh-soul-shaper.git"
+  },
+  "homepage": "https://github.com/74sharlock/dsh-soul-shaper#readme",
+  "bugs": {
+    "url": "https://github.com/74sharlock/dsh-soul-shaper/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "persona",
+    "character-card",
+    "roleplay",
+    "system-prompt",
+    "sillytavern"
+  ],
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/api.js",
+    "lib/store.js",
+    "lib/prompt.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "assets"
+  ],
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT"
+}

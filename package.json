@@ -1,6 +1,6 @@
 {
   "name": "dsh-soul-shaper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "给每个对话一个长期角色：DSH 角色卡插件。每个会话独立选角，聊多少轮都不漂移，改卡和切换下一轮即生效。",
   "repository": {
@@ -62,7 +62,8 @@
     "esbuild": "^0.28.2"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "dsh": ">=0.3.0-rc.1"
   },
   "license": "MIT"
 }

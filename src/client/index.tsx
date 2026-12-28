@@ -38,6 +38,13 @@ export function apply(ctx: any): void {
       (props: { sessionId: string }) => <PersonaButton sessionId={props.sessionId} />,
     ),
   )
+  // 新建会话屏（blank session 已有 sessionId）：第一轮之前就能选卡，绑定写在同一个 sessionId 上。
+  ctx.slots.inject('conversation.hero.options', () =>
+    ctx.slots.register(
+      { name: 'conversation.hero.options', id: 'soul-shaper', order: 20 },
+      (props: { sessionId: string }) => <PersonaButton sessionId={props.sessionId} />,
+    ),
+  )
 }
 
 export default { inject, apply }

@@ -16,12 +16,13 @@ export const CSS = `
 .pc-btn-primary:hover { filter: brightness(1.06); background: var(--dsw-alias-button-primary-fill, #4d6bfe); }
 .pc-btn-danger { color: #e5534b; border-color: #e5534b55; }
 .pc-btn-danger:hover { background: #e5534b14; }
+.pc-btn:disabled { opacity: .45; cursor: not-allowed; }
 
 .pc-scroll { flex: 1; overflow: auto; padding: 4px 20px 24px; }
 .pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
 .pc-card { position: relative; border: 1px solid var(--dsw-alias-border-l1, #00000014); border-radius: 12px; padding: 14px 14px 12px; background: var(--dsw-alias-bg-layer-2, #ffffff); cursor: pointer; transition: box-shadow .16s ease, transform .16s ease, border-color .16s ease; }
 .pc-card:hover { box-shadow: 0 6px 20px #0001; border-color: var(--dsw-alias-brand-primary, #4d6bfe); transform: translateY(-1px); }
-.pc-card-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; padding-right: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-card-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; padding-right: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pc-card-desc { font-size: 12px; line-height: 1.6; color: var(--dsw-alias-label-secondary, #666); height: 38px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .pc-card-meta { margin-top: 10px; font-size: 11px; color: var(--dsw-alias-label-tertiary, #999); }
 .pc-card-actions { position: absolute; top: 10px; right: 8px; display: flex; gap: 2px; opacity: 0; transition: opacity .16s ease; }
@@ -29,6 +30,10 @@ export const CSS = `
 .pc-icon-btn { width: 26px; height: 26px; border-radius: 6px; border: none; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: .6; }
 .pc-icon-btn:hover { opacity: 1; background: var(--dsw-alias-bg-mask-2, #8882); }
 .pc-icon-btn.pc-danger:hover { color: #e5534b; }
+.pc-card.pc-selecting:hover { transform: none; box-shadow: none; border-color: var(--dsw-alias-border-l1, #00000014); }
+.pc-card.pc-selected, .pc-card.pc-selected:hover { border-color: var(--dsw-alias-brand-primary, #4d6bfe); box-shadow: 0 0 0 1.5px var(--dsw-alias-brand-primary, #4d6bfe); }
+.pc-check { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--dsw-alias-border-l3, #0000002e); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; color: #fff; box-sizing: border-box; }
+.pc-card.pc-selected .pc-check { background: var(--dsw-alias-brand-primary, #4d6bfe); border-color: transparent; }
 
 .pc-empty { margin: 40px auto; max-width: 420px; border: 1px dashed var(--dsw-alias-border-l3, #0000002e); border-radius: 14px; padding: 36px 24px; text-align: center; }
 .pc-empty-icon { font-size: 28px; opacity: .35; margin-bottom: 10px; }
@@ -52,6 +57,8 @@ export const CSS = `
 .pc-modal-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
 .pc-modal-desc { font-size: 12px; color: var(--dsw-alias-label-secondary, #666); line-height: 1.7; margin-bottom: 16px; }
 .pc-modal-foot { display: flex; justify-content: flex-end; gap: 8px; }
+.pc-modal-wide { width: 480px; max-width: calc(100vw - 40px); box-sizing: border-box; }
+.pc-notice-list { max-height: 220px; overflow: auto; margin-bottom: 14px; font-size: 12px; line-height: 1.7; color: var(--dsw-alias-label-secondary, #666); word-break: break-word; }
 .pc-error { color: #e5534b; font-size: 12px; margin-bottom: 10px; }
 
 /* 会话头部按钮：与相邻的「复制会话ID / 别名」按钮同一套外观 */

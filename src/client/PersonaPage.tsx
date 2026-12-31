@@ -6,6 +6,9 @@ import { ListView } from './ListView.tsx'
 import { EditView } from './EditView.tsx'
 import { EMPTY_CARD, deleteCard, listCards, previewCard, saveCard } from './api.ts'
 import type { Card, Preview } from './api.ts'
+import { parseCardsJson, safeFileName, saveJsonFile, toExportCard } from './transfer.ts'
+
+type Notice = { title: string; desc?: string; lines: string[] }
 
 /** 是否支持浏览器原生共享元素过渡。 */
 function canViewTransition(): boolean {
@@ -25,6 +28,9 @@ export function PersonaPage() {
   const [busy, setBusy] = React.useState(false)
   const [confirming, setConfirming] = React.useState<Card | null>(null)
   const [vtName, setVtName] = React.useState<string | null>(null)
+  const [selecting, setSelecting] = React.useState(false)
+  const [selectedIds, setSelectedIds] = React.useState<Set<string>>(new Set())
+  const [notice, setNotice] = React.useState<Notice | null>(null)
 
   const reload = React.useCallback(() => {
     setLoading(true)
@@ -116,6 +122,79 @@ export function PersonaPage() {
     }
   }
 
+  const startSelect = () => {
+    setSelectedIds(new Set())
+    setSelecting(true)
+  }
+
+  const cancelSelect = () => {
+    setSelectedIds(new Set())
+    setSelecting(false)
+  }
+
+  const toggleSelect = (card: Card) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(card.id)) next.delete(card.id)
+      else next.add(card.id)
+      return next
+    })
+  }
+
+  /** 导出若干张卡：统一是 JSON 数组，让用户选保存位置。返回是否真的保存。 */
+  const exportCards = async (list: Card[], fileName: string): Promise<boolean> => {
+    try {
+      const text = JSON.stringify(list.map(toExportCard), null, 2)
+      return await saveJsonFile(text, fileName)
+    } catch (e) {
+      setNotice({ title: '导出失败', lines: [(e as Error).message] })
+      return false
+    }
+  }
+
+  const exportOne = (card: Card) => {
+    void exportCards([card], `角色卡-${safeFileName(card.name)}.json`)
+  }
+
+  const confirmBatchExport = async () => {
+    const picked = cards.filter((card) => selectedIds.has(card.id))
+    if (picked.length === 0) return
+    const saved = await exportCards(picked, `角色卡-${picked.length}张.json`)
+    if (saved) cancelSelect()
+  }
+
+  const importFile = async (file: File) => {
+    let text: string
+    try {
+      text = await file.text()
+    } catch (e) {
+      setNotice({ title: '导入失败', lines: [`读不了这个文件：${(e as Error).message}`] })
+      return
+    }
+    const parsed = parseCardsJson(text)
+    if (!parsed.ok) {
+      setNotice({ title: '导入失败', lines: [parsed.error] })
+      return
+    }
+    let imported = 0
+    const failures = [...parsed.errors]
+    for (const card of parsed.cards) {
+      try {
+        await saveCard({ ...EMPTY_CARD, ...card })
+        imported += 1
+      } catch (e) {
+        failures.push(`「${card.name}」：保存失败（${(e as Error).message}）`)
+      }
+    }
+    reload()
+    const skipped = parsed.total - imported
+    setNotice({
+      title: '导入完成',
+      desc: skipped > 0 ? `成功导入 ${imported} 张，跳过 ${skipped} 张。` : `成功导入 ${imported} 张。`,
+      lines: failures,
+    })
+  }
+
   return (
     <>
       <style>{CSS}</style>
@@ -124,9 +203,17 @@ export function PersonaPage() {
           cards={cards}
           loading={loading}
           vtName={vtName}
+          selecting={selecting}
+          selectedIds={selectedIds}
           onNew={() => openCard(EMPTY_CARD)}
           onOpen={openCard}
           onDelete={(card) => setConfirming(card)}
+          onExport={exportOne}
+          onImport={(file) => void importFile(file)}
+          onStartSelect={startSelect}
+          onCancelSelect={cancelSelect}
+          onToggleSelect={toggleSelect}
+          onConfirmExport={() => void confirmBatchExport()}
         />
       ) : (
         <EditView
@@ -157,6 +244,27 @@ export function PersonaPage() {
               </button>
               <button type="button" className="pc-btn pc-btn-primary" disabled={busy} onClick={confirmDelete}>
                 确认删除
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {notice !== null ? (
+        <div className="pc-modal-mask" onClick={() => setNotice(null)}>
+          <div className="pc-modal pc-modal-wide" onClick={(event) => event.stopPropagation()}>
+            <div className="pc-modal-title">{notice.title}</div>
+            {notice.desc ? <div className="pc-modal-desc">{notice.desc}</div> : null}
+            {notice.lines.length > 0 ? (
+              <div className="pc-notice-list">
+                {notice.lines.map((line, index) => (
+                  <div key={index}>{line}</div>
+                ))}
+              </div>
+            ) : null}
+            <div className="pc-modal-foot">
+              <button type="button" className="pc-btn pc-btn-primary" onClick={() => setNotice(null)}>
+                知道了
               </button>
             </div>
           </div>
